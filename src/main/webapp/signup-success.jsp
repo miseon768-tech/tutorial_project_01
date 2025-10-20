@@ -57,7 +57,7 @@
             <div class="text-center">
                 <h2>
                     환영합니다!<br/>
-                    <span class="text-blue">길동이짱</span>님
+                    <span class="text-blue">${nickname}</span>님
                 </h2>
             </div>
         </div>

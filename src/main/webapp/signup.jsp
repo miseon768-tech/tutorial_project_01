@@ -64,7 +64,7 @@
             <div>
                 <label for="id"><small>아이디</small></label>
                 <div class="mt-1">
-                    <input type="text" class="input" name="id" id="id" placeholder="4~15자 이내로 입력해주세요" required/>
+                    <input type="text" class="input" name="id" id="id" placeholder="4~15자 이내로 입력해주세요"/>
                 </div>
             </div>
             <div>
@@ -113,6 +113,7 @@
                 <button class="bt-submit">회원가입</button>
             </div>
         </form>
+
     </div>
 </div>`
 </body>

@@ -32,7 +32,6 @@ public class SignupServlet extends HttpServlet {
         String interest = req.getParameter("interest");
         boolean agree = Boolean.parseBoolean(req.getParameter("agree"));
 
-
         Member member = new Member();
         member.setId(id);
         member.setPassword(password);
@@ -44,6 +43,7 @@ public class SignupServlet extends HttpServlet {
 
         SqlSession sqlSession = MyBatisUtil.build().openSession(true);
         int r = 0;
+
         if (id.matches("[a-z0-9]{4,15}")
                 && password.matches("(?=.*[a-z])(?=.*[0-9])[a-z0-9]{6,}")) {
             Member found1 =
@@ -54,9 +54,7 @@ public class SignupServlet extends HttpServlet {
                 r = sqlSession.insert("mappers.MemberMapper.insertOne", member);
             }
         }
-
         sqlSession.close();
-
         if (r == 1) {
             req.setAttribute("nickname", nickname);
             req.getRequestDispatcher("/signup-success.jsp").forward(req, resp);
@@ -68,7 +66,6 @@ public class SignupServlet extends HttpServlet {
             req.setAttribute("nickname", nickname);
             req.setAttribute("interest", interest);
             req.setAttribute("agree", interest);
-
 
             if (DataBaseUtil.selectMemberById(id) != null) {
                 req.setAttribute("mainError", "이미 사용되고 있는 아이디 입니다.");
