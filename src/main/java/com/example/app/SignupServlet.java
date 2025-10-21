@@ -65,7 +65,7 @@ public class SignupServlet extends HttpServlet {
             req.setAttribute("name", name);
             req.setAttribute("nickname", nickname);
             req.setAttribute("interest", interest);
-            req.setAttribute("agree", interest);
+            req.setAttribute("agree", agree);
 
             if (DataBaseUtil.selectMemberById(id) != null) {
                 req.setAttribute("mainError", "이미 사용되고 있는 아이디 입니다.");

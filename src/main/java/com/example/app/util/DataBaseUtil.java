@@ -24,6 +24,7 @@ public class DataBaseUtil {
                             "jdbc:mysql://database-1.cvkqiwea22jn.ap-northeast-2.rds.amazonaws.com:3306/community",
                             "admin", "miseon8976!");
 
+
             System.out.println("db 연결됨");
 
             String sql = "insert into member(id, password, email, name, nickname, interest, agree) values(?, ?, ?, ?, ?, ?, ?)";
