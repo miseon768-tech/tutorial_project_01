@@ -9,7 +9,7 @@
     </insert>
 
     <select id="selectAll" resultType="Article">
-        select * from article
+        select * from article oder by regDate desc
     </select>
 
     <select id="selectByTopic" resultType="Article" parameterType="String">
