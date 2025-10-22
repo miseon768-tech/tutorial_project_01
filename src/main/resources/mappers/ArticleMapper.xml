@@ -3,21 +3,17 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="mappers.ArticleMapper">
-    <insert id="insertOne" parameterType="Article">
-         insert into article(writerId, topic, title, content)
-         values(#{writerId}, #{topic}, #{title}, #{content})
+    <insert id="insertOne" parameterType="article">
+        insert into article(writerId, topic, title, content)
+        values(#{writerId}, #{topic}, #{title}, #{content})
     </insert>
-
     <select id="selectAll" resultType="Article">
-        select * from article oder by regDate desc
+        select * from article order by wroteAt desc
     </select>
-
-    <select id="selectByTopic" resultType="Article" parameterType="String">
+    <select id="selectByTopic" resultType="Article" parameterType="string">
         select * from article where topic=#{topic}
     </select>
-
     <select id="selectByNo" resultType="Article" parameterType="int">
         select * from article where no=#{no}
     </select>
-
 </mapper>
