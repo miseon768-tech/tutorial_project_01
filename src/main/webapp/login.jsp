@@ -9,52 +9,7 @@
 <html>
 <head>
     <title>커뮤니티</title>
-    <style>
-        body {
-            margin: 0px;
-        }
-        .signup-wrap{
-            margin: 6rem 0rem;
-            display: flex;
-            justify-content: center;
-        }
-        .signup {
-            max-width: 28rem;
-        }
-        .text-center {
-            text-align: center;
-        }
-        .text-gray {
-            color : #8f8f8f
-        }
-        .mt-1 {
-            margin-top: 0.25rem;
-        }
-        .input {
-            width: 100%;
-            padding : 0.5rem 0.75rem;
-            border-radius: 0.375rem;
-            border-color : #8f8f8f;
-        }
-        .signup-form > div {
-            margin-top: 1.5rem;
-        }
-        .bt-submit{
-            width: 100%;
-            padding : 0.5rem 1rem;
-            border-radius: 0.375rem;
-            border: none;
-            cursor: pointer;
-        }
-        .bt-submit:disabled {
-            cursor: not-allowed;
-            opacity: 0.7;
-        }
-        .bt-submit:hover:not(:disabled) {
-            background-color: #6f6f6f;
-            color: #efefef;
-        }
-    </style>
+    <link rel="stylesheet" href="/css/style.css"/>
 </head>
 <body>
 <div class="signup-wrap">
@@ -78,6 +33,12 @@
                 </div>
             </div>
             <div>
+                <div class="mt-1" style="display: flex; justify-content: space-between">
+                    <label for="keepLogin"><small>로그인 상태 유지</small></label>
+                    <input type="checkbox" name="keepLogin" id="keepLogin" onchange="keepLoginConfirm();"/>
+                </div>
+            </div>
+            <div>
                 <button id="loginBt" class="bt-submit" disabled>로그인</button>
             </div>
         </form>
@@ -87,6 +48,14 @@
     </div>
 </div>
 <script>
+    function keepLoginConfirm() {
+        if(document.getElementById("keepLogin").checked) {
+            if(!window.confirm("공용PC에서는 보안상의 문제가 발생할 수 있습니다.")) {
+                document.getElementById("keepLogin").checked= false;
+            }
+        }
+    }
+
     function updateButtonState() {
         const idValue = document.getElementById("id").value;
         const passValue = document.getElementById("password").value;
