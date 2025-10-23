@@ -25,6 +25,7 @@
         </div>
         <!-- 네이게이터 -->
         <div>
+            전체 글수 : <span>${count}</span>
             <button onclick="location.href='/community/new'">작성하기</button>
         </div>
         <!-- 글 목록 영역 -->
@@ -33,15 +34,15 @@
                 <div class="article-item">
                     <div style="display: flex; justify-content: space-between">
                         <div>
-                            <span class="article-topic "><c:out value="${one.topic}"/></span>
-                            <span><c:out value="${one.writerId}"/></span>
+                            <span class="article-topic ">${one.topic}</span>
+                            <span>${one.writerId}</span>
                             <span>&middot;</span>
-                            <span><c:out value="${one.prettyWroteAt}"/></span>
+                            <span>${one.prettyWroteAt}</span>
                         </div>
                         <div>
-                            <span style="font-size: small">👁 <c:out value="${one.viewCnt}"/></span>
+                            <span style="font-size: small">👁 ${one.viewCnt}</span>
                             &nbsp;
-                            <span style="font-size: small; color:black">🤍 <c:out value="${one.likeCnt}"/></span>
+                            <span style="font-size: small; color:black">🤍 ${one.likeCnt}</span>
                         </div>
                     </div>
                     <div>
@@ -50,9 +51,17 @@
                                     <c:out value="${one.title}"/>
                             </span>
                         </a>
-                        <small>💬 <c:out value="${one.commentCnt}"/></small>
+                        <small>💬 ${one.commentCnt}</small>
                     </div>
                 </div>
+            </c:forEach>
+        </div>
+        <!-- 페이지 링크 영역 -->
+        <div style="padding: 1.5rem 0rem">
+            <c:forEach var="i" begin="1" end="${lastPage}">
+                <a href="/community?page=${i}"
+                   class="${page == i ? 'active':''}"
+                >${i}</a>
             </c:forEach>
         </div>
     </div>
