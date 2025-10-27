@@ -87,7 +87,7 @@
             <p class="text-center">
                 아직 회원이 아니신가요? <a href="/signup" style="color:  rgba(0,144,249, 0.8)">회원가입</a>
             </p>
-            <div style="padding: 0.75px; color: 색상 white; background-color:rgba(255,255,255, 0.8)">
+            <div style="padding: 0.75px; color: white; background-color:rgba(255,255,255, 0.8)">
                 <b>로그인 실패</b>
                 <small>아이디 또는 비밀번호가 틀렸습니다.</small>
             </div>

@@ -25,7 +25,7 @@ public class ArticleEditServlet extends HttpServlet {
 
         if(user != null && article != null && article.getWriterId().equals(user.getId())) {
             req.setAttribute("article", article);
-            req.getRequestDispatcher("/article/edit.jsp").forward(req, resp);
+            req.getRequestDispatcher("/article/profile.jsp").forward(req, resp);
         }else{
             resp.sendRedirect("/community");
             // req.getRequestDispatcher("/article/access-error.jsp").forward(req, resp);

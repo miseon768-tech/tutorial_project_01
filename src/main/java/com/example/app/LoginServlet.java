@@ -27,7 +27,7 @@ public class LoginServlet extends HttpServlet {
         String keepLogin = req.getParameter("keepLogin");
         SqlSession sqlSession = MyBatisUtil.build().openSession(true);
 
-        Member found = sqlSession.selectOne("mappers.MemberMapper.selectById", id);
+        Member found = sqlSession.selectOne("mappers.MemberMapper.selectById", id); // id로 회원 정보 조회
 
         if (found != null && found.getPassword().equals(password)) {
 
@@ -38,7 +38,7 @@ public class LoginServlet extends HttpServlet {
             }
 
             int r = sqlSession.insert("mappers.LoginHistoryMapper.insertOne", id);
-            req.getSession().setAttribute("logonUser", found);
+            req.getSession().setAttribute("logonUser", found); // 세션에 사용자 정보 저장
             resp.sendRedirect("/index");
         } else {
             req.setAttribute("tryId", id);

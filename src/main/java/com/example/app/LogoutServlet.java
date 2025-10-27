@@ -18,7 +18,7 @@ public class LogoutServlet extends HttpServlet {
         cookie.setMaxAge(0);
         resp.addCookie(cookie);
 
-        req.getSession().removeAttribute("logonUser");
+        req.getSession().removeAttribute("logonUser"); // 세션에서 사용자 정보 제거 // logonUser라는 이름으로 세션에 저장한 곳은 LoginServlet.java
         resp.sendRedirect("/index");
     }
 

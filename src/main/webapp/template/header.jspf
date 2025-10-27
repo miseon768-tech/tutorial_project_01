@@ -10,18 +10,26 @@
     <div>
         로고
     </div>
-    <div>
-        <a href="/community">커뮤니티</a>
-    </div>
+
     <c:choose>
         <c:when test="${auth}">
             <div>
                 <button >스크랩</button>
                 <button>알림</button>
-                <button>설정</button>
-                <a href="/logout">
-                    <button>로그아웃</button>
-                </a>
+                <style>
+                    #menu {display:none;position:absolute;}
+                    #btn:hover + #menu, #menu:hover {display:block;}
+                    #menu button {min-width:120px;}
+                </style>
+                <div style="position:relative;display:inline-block;">
+                    <button id="btn">설정</button>
+                    <div id="menu">
+                        <button onclick="location.href='/setting/profile?id=${member.id}'">회원정보 수정</button>
+                        <button onclick="location.href='/setting/password-changes?id=${member.id}'">비밀번호 수정</button>
+                        <button onclick="location.href='/setting/remove-id?id=${member.id}'">계정 삭제</button>
+                    </div>
+                </div>
+                <button onclick="location.href='/logout'" class="btn-logout">로그아웃</button>
             </div>
         </c:when>
         <c:otherwise>
